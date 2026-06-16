@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PixelVault Arcade // Neon Serpent</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Press+Start+2P&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="arcade-container">
+        <header>
+            <h1>PIXEL<span>VAULT</span></h1>
+            <p class="subtitle">// INSERT COIN TO PLAY</p>
+        </header>
+
+        <div class="cabinet-wrapper">
+            
+            <div class="canvas-area">
+                <canvas id="gameCanvas" width="400" height="400"></canvas>
+                
+                <div id="gameOverScreen" class="overlay hidden">
+                    <h2>GAME OVER</h2>
+                    <p>Press <span class="highlight">SPACE</span> to restart</p>
+                </div>
+
+                <div id="highScoreScreen" class="overlay hidden">
+                    <h2 class="cyan-text">NEW HIGH SCORE!</h2>
+                    <p style="margin-bottom: 15px;">ENTER YOUR INITIALS:</p>
+                    <input type="text" id="playerInitialsInput" maxlength="20" value="PLAYER" autofocus>
+                    <button id="submitScoreBtn" class="arcade-btn" style="margin-top: 15px; font-size: 0.8rem; padding: 10px 20px;">SUBMIT</button>
+                </div>
+            </div>
+
+            <div class="side-panel">
+                <div class="score-box">
+                    <div class="score-label">SCORE</div>
+                    <div id="currentScore" class="score-val">0000</div>
+                </div>
+                <div class="score-box highlight-box">
+                    <div class="score-label">LOCAL BEST</div>
+                    <div id="highScore" class="score-val">0000</div>
+                </div>
+
+                <div class="controls-card">
+                    <h3>CONTROLS</h3>
+                    <p>⌨️ <span>Arrow Keys</span> / <span>WASD</span> to turn</p>
+                    <p>⎵ <span>Spacebar</span> to Pause/Restart</p>
+                </div>
+            </div>
+
+        </div> <section class="leaderboard-section">
+            <div class="leaderboard-header">
+                <h2>🏆 THE HALL OF FAME</h2>
+                <button id="clearLeaderboardBtn" class="arcade-btn">RESET DATA</button>
+            </div>
+            
+            <table class="leaderboard-table">
+                <thead>
+                    <tr>
+                        <th style="width: 15%">RANK</th>
+                        <th style="width: 50%">PLAYER</th>
+                        <th style="width: 35%; text-align: right;">SCORE</th>
+                    </tr>
+                </thead>
+                <tbody id="leaderboardBody">
+                    </tbody>
+            </table>
+        </section>
+
+    </div> <script src="game.js"></script>
+</body>
+</html>
